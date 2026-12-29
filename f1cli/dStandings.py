@@ -1,7 +1,7 @@
 
 def dStandings(getData, year):
     print()
-    specURL = f"f1/{year}/driverstandings"
+    specURL = f"/{year}/driverstandings"
     data = getData(specURL)
 
     arr = [
