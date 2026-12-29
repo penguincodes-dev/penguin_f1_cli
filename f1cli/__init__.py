@@ -101,7 +101,7 @@ def main():
                     case _:
                         print("Unknown command")
                         print("Type 'help' to see all commands")
-        except requests.RequestException as e:
-            print(f"Couldn't get the data: {e}")
+            except requests.RequestException as e:
+                print(f"Couldn't get the data: {e}")
     except KeyboardInterrupt:
         print("\nExiting the program")
