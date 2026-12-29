@@ -3,7 +3,7 @@
 
 def tStandings(getData, year):
     print()
-    specURL = f"f1/{year}/constructorstandings"
+    specURL = f"/{year}/constructorstandings"
     data = getData(specURL)
 
     arr = [
