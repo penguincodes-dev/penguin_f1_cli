@@ -1,7 +1,7 @@
 
 
 def teamIds(getData, year):
-    specURL = f"f1/{year}/constructors/"
+    specURL = f"/{year}/constructors/"
     
     data = getData(specURL)
     
