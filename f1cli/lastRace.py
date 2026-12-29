@@ -4,7 +4,7 @@ import time
 from datetime import datetime
 
 def lastRace (getData):
-    specURL = f"f1/current/last/results/"
+    specURL = f"/current/last/results/"
     data = getData(specURL)
     data = data["RaceTable"]
     race_round = data["round"]
