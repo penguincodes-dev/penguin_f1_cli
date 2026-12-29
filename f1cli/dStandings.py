@@ -9,7 +9,11 @@ def dStandings(getData, year):
         "  -----------------------------------------------------------"
     ]
 
-    standings = data["StandingsTable"]["StandingsLists"][0]["DriverStandings"]
+    lists = data["StandingsTable"]["StandingsLists"]
+    if not lists:
+        print("No results yet")
+        return
+    standings = lists[0]["DriverStandings"]
 
     for driver in standings:
         position = driver["position"]

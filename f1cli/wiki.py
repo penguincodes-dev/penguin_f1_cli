@@ -25,7 +25,8 @@ def wiki(target):
     # headers = extra information we're sending with the request
     responseWiki = requests.get(
         wikiUrl,
-        headers=headers
+        headers=headers,
+        timeout=10
     )
 
     responseWiki.raise_for_status()

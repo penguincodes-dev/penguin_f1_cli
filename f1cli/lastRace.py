@@ -7,8 +7,11 @@ def lastRace (getData):
     specURL = f"/current/last/results/"
     data = getData(specURL)
     data = data["RaceTable"]
-    race_round = data["round"]
+    if not data["Races"]:
+        print("No results yet")
+        return
     data = data["Races"][0]
+    race_round = data["round"]
 
     race_name = data["raceName"]
     circuit_name = data["Circuit"]["circuitName"]

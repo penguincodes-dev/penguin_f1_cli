@@ -14,7 +14,11 @@ def tChart(getData, year):
         "   ----------------------------------------------------------------------------------------------",
     ]
 
-    standings = data["StandingsTable"]["StandingsLists"][0]["ConstructorStandings"]
+    lists = data["StandingsTable"]["StandingsLists"]
+    if not lists:
+        print("No results yet")
+        return
+    standings = lists[0]["ConstructorStandings"]
 
     maxPoints = float(standings[0]["points"])
     maxPoints += 20;

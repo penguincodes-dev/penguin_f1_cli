@@ -11,7 +11,11 @@ def tStandings(getData, year):
         "  ---------------------------------------------"
     ]
 
-    standings = data["StandingsTable"]["StandingsLists"][0]["ConstructorStandings"]
+    lists = data["StandingsTable"]["StandingsLists"]
+    if not lists:
+        print("No results yet")
+        return
+    standings = lists[0]["ConstructorStandings"]
 
     for team in standings:
         position = team["position"]
