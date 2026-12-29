@@ -5,7 +5,7 @@
 def tChart(getData, year):
     print()
 
-    specURL = f"f1/{year}/constructorstandings"
+    specURL = f"/{year}/constructorstandings"
     data = getData(specURL)
 
     #chart has 35 spaces 
