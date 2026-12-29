@@ -15,19 +15,11 @@ from .tInfo import tInfo
 from .helpFunc import helpFunc
 
 def getData(specURL):
-    try:
-        baseURL = "https://api.jolpi.ca/ergast/f1"
-        targetURL = baseURL + str(specURL)
-
-        response = requests.get(targetURL)
-        response.raise_for_status()
-
-        data = response.json()
-        return data["MRData"]
-
-    except Exception as e:
-        print(f"An error occurred: {e}")
-
+    url = "https://api.jolpi.ca/ergast/f1" + specURL
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+    return response.json()["MRData"]
+     
 def print_banner():
     print("""
          ______________  ___
@@ -55,60 +47,61 @@ def main():
 
             parts = user_input.split()
             command = parts[0]
-
-            match command:
-                case "dStandings":
-                    dStandings(getData, year)
-
-                case "tStandings":
-                    tStandings(getData, year)
-
-                case "tChart":
-                    tChart(getData, year)
-
-                case "dChart":
-                    dChart(getData, year)
-
-                case "lastRace":
-                    lastRace(getData)
-
-                case "nextRace":
-                    nextRace(getData)
-
-                case "driverIds":
-                    driverIds(getData, year)
-
-                case "teamIds":
-                    teamIds(getData, year)
-
-                case "dInfo":
-                    if len(parts) < 2:
-                        print("Usage: dInfo <driver>")
-                        continue
-
-                    dInfo(getData, parts[1])
-
-                case "tInfo":
-                    if len(parts) < 2:
-                        print("Usage: tInfo <team>")
-                        continue
-
-                    tInfo(getData, parts[1])
-
-                case "help":
-                    helpFunc()
-
-                case "exit":
-                    print("Exiting the program")
-                    break
-
-                case "clear":
-                    os.system("cls" if os.name == "nt" else "clear")
-                    print_banner()
-
-                case _:
-                    print("Unknown command")
-                    print("Type 'help' to see all commands")
-
+            try:
+                match command:
+                    case "dStandings":
+                        dStandings(getData, year)
+    
+                    case "tStandings":
+                        tStandings(getData, year)
+    
+                    case "tChart":
+                        tChart(getData, year)
+    
+                    case "dChart":
+                        dChart(getData, year)
+    
+                    case "lastRace":
+                        lastRace(getData)
+    
+                    case "nextRace":
+                        nextRace(getData)
+    
+                    case "driverIds":
+                        driverIds(getData, year)
+    
+                    case "teamIds":
+                        teamIds(getData, year)
+    
+                    case "dInfo":
+                        if len(parts) < 2:
+                            print("Usage: dInfo <driver>")
+                            continue
+    
+                        dInfo(getData, parts[1])
+    
+                    case "tInfo":
+                        if len(parts) < 2:
+                            print("Usage: tInfo <team>")
+                            continue
+    
+                        tInfo(getData, parts[1])
+    
+                    case "help":
+                        helpFunc()
+    
+                    case "exit":
+                        print("Exiting the program")
+                        break
+    
+                    case "clear":
+                        os.system("cls" if os.name == "nt" else "clear")
+                        print_banner()
+    
+                    case _:
+                        print("Unknown command")
+                        print("Type 'help' to see all commands")
+        except requests.RequestException as e:
+            print(f"Couldn't get the data: {e}")
     except KeyboardInterrupt:
         print("\nExiting the program")
