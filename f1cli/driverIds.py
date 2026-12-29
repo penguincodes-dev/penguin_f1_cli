@@ -2,7 +2,7 @@
 
 def driverIds(getData, year):
 
-    specURL = f"f1/{year}/drivers"
+    specURL = f"/{year}/drivers"
     data = getData(specURL)
 
     data = data["DriverTable"]["Drivers"]
